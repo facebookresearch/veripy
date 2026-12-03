@@ -326,14 +326,10 @@ assign re_pipe = re_aligned_valid_array[{pipe}];
 
 assign dout_int_array[0]         = dout_int;
 
-always_ff @(posedge {clk} or negedge reset_n) begin
-  if (~reset_n) begin
-      dout_int_array[{pipe}:1]         <= '0;
-  end else begin
-      for (int i=1; i<{pipe}+1; i++) begin
-          if (re_aligned_valid_array[i-1]) begin
-              dout_int_array[i] <= dout_int_array[i-1];
-          end
+always_ff @(posedge {clk}) begin
+  for (int i=1; i<{pipe}+1; i++) begin
+      if (re_aligned_valid_array[i-1]) begin
+          dout_int_array[i] <= dout_int_array[i-1];
       end
   end
 end
@@ -519,15 +515,11 @@ assign dout_chkbits[ECC_WIDTH-1:0]  = {str_tmp}[WIDTH_WITH_ECC-1:WIDTH];
                     ecc_0_pipe_1_str = self.fb_delay_re_print()
 
                     ecc_0_pipe_1_str += f"""
-always_ff @(posedge {clk} or negedge reset_n) begin
-  if (~reset_n) begin
-      dout[WIDTH-1:0] <= '0;
-  end else begin
-      if (re_aligned) begin
-          dout[WIDTH-1:0] <= dout_int;
-      end
+always_ff @(posedge {clk}) begin
+  if (re_aligned) begin
+      dout[WIDTH-1:0] <= dout_int;
   end
-end // always_ff @ (posedge {clk} or negedge reset_n)
+end
 
                     """
                     memWrapper.write(ecc_0_pipe_1_str)
@@ -568,15 +560,11 @@ end // always_ff @ (posedge {clk} or negedge reset_n)
                     ecc_0_pipe_1_str = self.fb_delay_re_print()
 
                     ecc_0_pipe_1_str += f"""
-always_ff @(posedge {clk} or negedge reset_n) begin
-  if (~reset_n) begin
-      dout <= '0;
-  end else begin
-      if (re_aligned) begin
-          dout <= dout_int;
-      end
+always_ff @(posedge {clk}) begin
+  if (re_aligned) begin
+      dout <= dout_int;
   end
-end // always_ff @ (posedge {clk} or negedge reset_n)
+end
 
                     """
                     memWrapper.write(ecc_0_pipe_1_str)
@@ -657,15 +645,11 @@ end // always_ff @ (posedge {clk} or negedge reset_n)
                         ecc_0_pipe_1_str = self.fb_delay_re_print()
 
                         ecc_0_pipe_1_str += f"""
-always_ff @(posedge {clk} or negedge reset_n) begin
-  if (~reset_n) begin
-      dout <= '0;
-  end else begin
-      if (re_aligned) begin
-          dout <= dout_int;
-      end
+always_ff @(posedge {clk}) begin
+  if (re_aligned) begin
+      dout <= dout_int;
   end
-end // always_ff @ (posedge {clk} or negedge reset_n)
+end
                         """
                         memWrapper.write(ecc_0_pipe_1_str)
 
