@@ -3038,8 +3038,8 @@ class memgen:
         if (
             total_width > pic_width * width_iter
             or self.user_ram.depth > pic_depth * depth_iter
-            or (width_iter > 1 and pic_width >= total_width)
-            or (depth_iter > 1 and pic_depth >= self.user_ram.depth)
+            or pic_width * (width_iter - 1) >= total_width
+            or pic_depth * (depth_iter - 1) >= self.user_ram.depth
         ):
             logging.error(
                 f"Can't apply vendor tiling {memory_tiling} to sram specification, use memgen legacy flow instead.\n"
